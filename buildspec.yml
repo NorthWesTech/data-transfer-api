@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo install step...
+  pre_build:
+    commands:
+      - echo logging in to AWS ECR...
+      - $(aws ecr get-login --no-include-email --region eu-west-2)
+  build:
+    commands:
+      - echo build Docker image on `date`
+      - docker build -t huh-crm-api-2:latest . 
+      - docker tag huh-crm-api-2:$CODEBUILD_BUILD_NUMBER
+      - docker tag huh-crm-api-2:latest 592953950381.dkr.ecr.eu-west-2.amazonaws.com/huh-crm-api/huh-crm-api-2:latest
+  post_build:
+    commands:
+      - echo build Docker image complete `date`
+      - echo push latest Docker images to ECR...
+      - docker push 592953950381.dkr.ecr.eu-west-2.amazonaws.com/huh-crm-api/huh-crm-api-2:latest

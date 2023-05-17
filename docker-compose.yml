@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  nest-app:
+    build: ./
+    restart: unless-stopped
+    networks:
+      - nest-app-network
+
+  nest-reverse-proxy:
+    image: nginx:1.15-alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    ports:
+      - 80:80
+    networks:
+      - nest-app-network
+
+networks:
+  nest-app-network:

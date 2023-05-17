@@ -1,0 +1,5 @@
+docker-compose.yml
+nginx/*
+nginx
+dist
+.env
